@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listening Station | Galsinger Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a1a3a;--bg2:#071229;--sleeve:#fff6e6;--gold:#ffb703;--hot:#ff3d81;--ink:#1c1530;--ink2:#4a4160;--muted:#a9b8d8}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 50% -10%,#16346e 0%,var(--bg) 45%,var(--bg2) 100%);color:#f6f8ff;font-family:Montserrat,Helvetica,Arial,sans-serif;line-height:1.5;min-height:100vh}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;text-align:center;padding:48px 20px 34px}
+  .neon{display:inline-block;font-family:'Permanent Marker',cursive;font-size:1.05rem;color:var(--hot);border:2px solid var(--hot);border-radius:8px;padding:4px 16px;margin-bottom:18px;text-shadow:0 0 8px var(--hot),0 0 18px var(--hot);box-shadow:0 0 10px var(--hot),inset 0 0 10px rgba(255,61,129,.4);transform:rotate(-2deg)}
+  .hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;font-size:clamp(3rem,11vw,6.2rem);line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+  .hero h1 span{color:var(--gold);display:block}
+  .tagline{font-family:'Permanent Marker',cursive;color:var(--gold);font-size:1.35rem;margin:16px 0 6px}
+  .sub{max-width:560px;margin:0 auto;color:var(--muted)}
+  .vinyl{width:150px;height:150px;border-radius:50%;margin:26px auto 0;background:
+     radial-gradient(circle,var(--gold) 0 14%,#111 14.5% 16%,transparent 16.5%),
+     repeating-radial-gradient(circle,#161616 0 2px,#262626 3px 4px);
+     box-shadow:0 10px 30px rgba(0,0,0,.6);animation:spin 5s linear infinite;position:relative}
+  .vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.1) 75%,transparent 80%)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
+
+  /* BIN TABS NAV */
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:6px 10px 6px}
+  nav a{font-family:Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--gold);padding:8px 20px 6px;border-radius:10px 10px 0 0;font-size:1rem}
+  nav a:hover{background:#fff}
+  .binline{height:6px;background:var(--gold);max-width:900px;margin:0 auto;border-radius:3px}
+
+  main{max-width:960px;margin:0 auto;padding:0 18px 50px}
+  .shelf-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:44px 0 16px}
+  .shelf-head h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:2rem;letter-spacing:.04em;text-transform:uppercase;margin:0;color:var(--gold)}
+  .shelfnote{font-family:'Permanent Marker',cursive;color:var(--hot);font-size:1.05rem;margin:0;transform:rotate(-1deg)}
+
+  /* CRATE GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+  .song{container-type:inline-size;background:var(--sleeve);color:var(--ink);border-radius:6px;padding:12px 12px 14px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .2s;display:flex;flex-direction:column}
+  .song:hover{transform:translateY(-6px) rotate(-1deg)}
+  .art{width:100%;aspect-ratio:1/1;object-fit:cover;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Anton,Impact,sans-serif;font-size:1.25rem;text-transform:uppercase;line-height:1.1;padding:12px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);border-radius:2px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+  img.art{padding:0;box-shadow:none}
+  .song h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;font-size:1.25rem;margin:12px 0 0;text-transform:uppercase;line-height:1.1}
+  .song h2 small{display:block;font-size:.62em;letter-spacing:.08em;color:var(--ink2);margin-top:3px}
+  .by{color:var(--ink2);font-size:.78rem;font-size:min(.78rem,5.4cqw);margin:2px 0 8px;font-weight:600;line-height:1.3}
+  .tag{align-self:flex-start;display:inline-block;background:var(--ink);color:var(--gold);border-radius:3px;padding:1px 8px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 5px 8px 0}
+  .song p{margin:0 0 10px;font-size:.85rem}
+  audio{display:none}
+  .pl{display:flex;align-items:center;gap:8px;margin-top:auto;background:var(--ink);border-radius:20px;padding:5px 10px 5px 5px}
+  .pl button{flex:none;border:0;cursor:pointer;color:var(--gold);background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
+  .pl .pp{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink)}
+  .pl svg{width:16px;height:16px;fill:currentColor;stroke:currentColor}
+  .pl .mu{width:26px;height:26px}
+  .pl .mu svg{width:20px;height:20px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pl .mu .sl{display:none}
+  .pl.muted .mu .sl{display:block}
+  .pl.muted .mu .wv{display:none}
+  .pl .seek{flex:1;min-width:0;height:4px;accent-color:var(--gold);cursor:pointer}
+  .pl .tm{flex:none;color:#fff;font-size:.7rem;font-weight:600;min-width:2.6em;text-align:right}
+  .pl .pp .ic-pause{display:none}
+  .pl.playing .pp .ic-play{display:none}
+  .pl.playing .pp .ic-pause{display:block}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .links a{font-family:Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem;text-decoration:none;padding:5px 12px 3px;border-radius:3px;background:var(--ink);color:var(--gold)}
+  .links a.vid{background:var(--hot);color:#fff}
+  .links a:hover{background:var(--gold);color:var(--ink)}
+  .soon{margin-top:auto;font-family:'Permanent Marker',cursive;color:var(--hot);font-size:.95rem}
+
+  /* PARENTAL ADVISORY / EXPLICIT LYRICS NOTE: small box on the right of the title block, one short line under the genre tag. Card stays the same size as the others. */
+  .hd{position:relative}
+  .hd .by{margin-bottom:0}
+  .hd .tag{margin-bottom:0}
+  .pa{position:absolute;right:0;bottom:4px;width:54px;border:1.5px solid #000;background:#fff;color:#000;text-align:center;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:900;line-height:1}
+  .pa span{display:block;font-size:.5rem;letter-spacing:0;padding:3px 1px 2px}
+  .pa em{display:block;font-style:normal;background:#000;color:#fff;font-size:.36rem;letter-spacing:.03em;padding:2px 1px}
+  .advtxt{font-size:.58rem;font-weight:600;line-height:1;color:var(--ink);margin:0 0 1px;max-width:calc(100% - 62px)}
+  /* LINER NOTES */
+  .liner{max-width:800px;margin:64px auto 0;background:var(--sleeve);color:var(--ink);padding:18px 24px;border-radius:6px;transform:rotate(-.6deg);box-shadow:0 8px 20px rgba(0,0,0,.45);text-align:center}
+  .liner b{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--hot);display:block;margin-bottom:4px}
+  .liner p{margin:3px 0;font-size:.88rem}
+  .liner p:last-child{margin-top:16px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 20px 40px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="neon">&#9679; OPEN &middot; LISTEN FREE</div>
+  <h1>Walk in.<span>Press play.</span></h1>
+  <div class="tagline">Flip through the crates. Original music by Aisha.</div>
+  <p class="sub">Welcome to the Galsinger Music listening station. Pull a record, hit play, stay a while. New songs land as the demos get finished.</p>
+  <div class="vinyl" aria-hidden="true"></div>
+</header>
+<nav id="nav"></nav>
+<div class="binline"></div>
+<main>
+  <div id="shelves"></div>
+  <div class="liner">
+    <b>Liner Notes</b>
+    <p>Songs and lyrics written by Aisha. Demo recordings produced with AI music tools.</p>
+    <p>Some songs contain explicit language and carry a Parental Advisory label.</p>
+    <p>Galsinger Music is an ASCAP-registered publisher.</p>
+  </div>
+</main>
+<footer>&copy; Galsinger Music (ASCAP) &middot; Written by Aisha. Demo recordings produced with AI music tools, for listening only. All rights reserved.</footer>
+
+<script>
+/* ============================================================
+   HOW TO ADD A SONG: copy one line below into the right shelf.
+   slug  = file name in the audio/ folder (slug.mp3)
+   cover = file name in covers/ (optional; leave out for a color tile)
+   Then add the slug to AUDIO_READY once the mp3 is uploaded.
+   ============================================================ */
+const SHELVES = [
+ {id:"songs", title:"Songs", note:"songs by Aisha. the main crate.", big:true, items:[
+  {title:"Try Me", slug:"try-me", cover:"tryme.jpg", video:"", tags:["R&B"], info:""},
+  {title:"Lovey Dovey", slug:"lovey-dovey", cover:"loveydovey.jpg", tags:["80s Style"], info:""},
+  {title:"All I Really Think About Is You", slug:"all-i-really-think-about-is-you", cover:"allireally.jpg", tags:["80s Style"], info:""},
+  {title:"Turning It Up, Go Crazy", slug:"turn-it-up-go-crazy", cover:"turn-it-up-go-crazy.jpg", tags:["Hip Hop","R&B"], info:""},
+  {title:"It Never Rains", slug:"it-never-rains", cover:"it-never-rains.jpg", tags:["Adult Contemporary"], info:""},
+  {title:"Warm (Version 1)", slug:"warm-1", cover:"warm-1.jpg", tags:["Smooth R&B","Up-Tempo"], info:""},
+  {title:"Warm (Version 2)", slug:"warm-2", cover:"warm-2.jpg", tags:["Smooth R&B","Ballad"], info:""},
+  {title:"Baby Know That I Love You", slug:"baby-know-that-i-love-you", cover:"baby-know-that-i-love-you.jpg", by:"Aisha &amp; Akiiyah Edwards", tags:["60s Style"], info:""},
+  {title:"Be Here", slug:"be-here", cover:"be-here.jpg", tags:["R&B Ballad"], info:""},
+  {title:"Melody", slug:"melody", cover:"melody (1).jpg", file:"melody (1).mp3", tags:["R&B Ballad","70s Style"], info:""},
+  {title:"Melody (Second Take)", slug:"melody-2", cover:"melody-2.jpg", tags:["R&B Ballad","70s Style"], info:""},
+  {title:"You Are My Dream Come True", slug:"you-are-my-dream-come-true", cover:"dream-come-true.jpg", tags:["R&B Ballad"], info:""},
+  {title:"Open", slug:"open", file:"open (1).mp3", cover:"open.jpg", tags:["R&B"], info:""},
+  {title:"The London T-Shirt", slug:"the-london-t-shirt", cover:"the-london-t-shirt.jpg", tags:["Adult Contemporary"], info:""},
+  {title:"Creature of Habit", slug:"creature-of-habit", cover:"creature-of-habit.jpg", tags:["R&B"], info:""},
+  {title:"Inseparable", slug:"inseparable", file:"inseparable (1).mp3", cover:"inseparable.jpg", tags:["R&B"], info:""},
+  {title:"Judy (Retro Version)", slug:"judy-retro", cover:"judy-retro.jpg", tags:["Retro","Just for Fun"], info:""},
+  {title:"Judy (Bounce Version)", slug:"judy-bounce", cover:"judy-bounce.jpg", tags:["Jersey Club","Dance","Just for Fun"], info:""},
+  {title:"Miscellaneous Needs", slug:"misc-needs", cover:"misc-needs.jpg", tags:["Cinematic","Ballad"], info:""},
+  {title:"Ecstasy", slug:"ecstasy", cover:"ecstasy.jpg", tags:["R&B Ballad"], info:""},
+  {title:"Hate N Love", slug:"hate-n-love", file:"Voice 261215_132608 hate n love.mp3", cover:"hate-n-love.jpg", tags:["90s R&B"], info:""},
+  {title:"U Don't Love Me Like U Used To", slug:"u-dont-love-me-like-u-used-to", file:"Voice 261215_130647 U dont love me.mp3", cover:"u-dont-love-me-like-u-used-to.jpg", tags:["90s R&B"], info:""},
+  {title:"The Beat (Take 1)", slug:"the-beat-1", file:"the-beat-1 (1).mp3", cover:"the-beat-1.jpg", tags:["Hip Hop"], explicit:true, info:""},
+  {title:"The Beat (Take 2)", slug:"the-beat-2", file:"the-beat-2 (1).mp3", cover:"the-beat-2.jpg", tags:["Hip Hop"], explicit:true, info:""}
+ ]},
+ {id:"wonderful-world", title:"Wonderful World", note:"music for little ears and big hearts.", items:[
+  {title:"Wonderful World", slug:"wonderful-world-1", cover:"wonderful-world-1.jpg", tags:["Children's Music"], info:""},
+  {title:"Wonderful World (Instrumental)", slug:"wonderful-world-2", cover:"wonderful-world-2.jpg", tags:["Children's Music","Instrumental"], info:""}
+ ]},
+ {id:"green-gaia", title:"Green Gaia", note:"the soundtrack wall.", items:[
+  {title:"Courage", slug:"courage", file:"Courage mp3.mp3", cover:"green-gaia-4.jpg", tags:["Green Gaia"], info:""},
+  {title:"The Root", slug:"the-root", file:"The Root (2).mp3", cover:"green-gaia-3.jpg", tags:["Green Gaia"], info:""},
+  {title:"Dear World (Theatrical Version)", slug:"dear-world", file:"dear-world (1).mp3", cover:"green-gaia-2.jpg", tags:["Green Gaia"], info:""},
+  {title:"Save Our Trees (Techno Version)", slug:"save-our-trees-techno", cover:"green-gaia-1.jpg", tags:["Green Gaia"], info:""},
+  {title:"Sacred Sisterhood", slug:"sacred-sisterhood", cover:"green-gaia-6.jpg", tags:["Green Gaia"], info:""},
+  {title:"Go Green Gaia", sub:"Webtoon Theme Song", slug:"green-gaia-webtoon-theme", cover:"green-gaia-5.jpg", tags:["Green Gaia"], info:""}
+ ]},
+ {id:"instrumentals", title:"Instrumentals", note:"no words, all feeling.", items:[
+  {title:"Evening at the Piano", slug:"evening-at-the-piano", cover:"evening-at-the-piano.jpg", tags:["Instrumental"], info:""},
+  {title:"Morning Light", slug:"morning-light", cover:"morning-light.jpg", tags:["Instrumental"], info:""},
+  {title:"Warm Rests", slug:"warm-rests", cover:"warm-rests.jpg", tags:["Instrumental"], info:""},
+  {title:"Winter's Last Hush", slug:"winters-last-hush", cover:"winters-last-hush.jpg", tags:["Instrumental"], info:""},
+  {title:"Ancestral Frequency", slug:"ancestral-frequency", cover:"ancestral-frequency.jpg", tags:["Instrumental"], info:""},
+  {title:"Guacamole (Take 1)", slug:"guacamole-1", cover:"guacamole-1.jpg", tags:["Instrumental","60s Soul-Jazz"], info:""},
+  {title:"Guacamole (Take 2)", slug:"guacamole-2", cover:"guacamole-2.jpg", tags:["Instrumental","60s Soul-Jazz"], info:""},
+  {title:"Twisted Tango (Take 1)", slug:"twisted-tango-1", cover:"twisted-tango-1-site.jpg", tags:["Instrumental","Tango Dance"], info:""},
+  {title:"Twisted Tango (Take 2)", slug:"twisted-tango-2", cover:"twisted-tango-2-site.jpg", tags:["Instrumental","Tango Dance"], info:""}
+ ]}
+];
+
+const AUDIO_READY = new Set(["try-me","the-london-t-shirt","creature-of-habit","inseparable","all-i-really-think-about-is-you","baby-know-that-i-love-you","lovey-dovey","turn-it-up-go-crazy","melody","melody-2","you-are-my-dream-come-true","morning-light","it-never-rains","open","warm-1","warm-2","be-here","wonderful-world-1","wonderful-world-2","dear-world","save-our-trees-techno","sacred-sisterhood","green-gaia-webtoon-theme","evening-at-the-piano","winters-last-hush","ancestral-frequency","judy-retro","judy-bounce","misc-needs","ecstasy","hate-n-love","u-dont-love-me-like-u-used-to","the-beat-1","the-beat-2","courage","the-root","warm-rests","guacamole-1","guacamole-2","twisted-tango-1","twisted-tango-2"]);   // add slugs here as you upload mp3s, e.g. "try-me"
+const hues=[330,265,200,15,150,45,290,0];
+
+
+function hueFor(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return [345,18,40,160,185,325,8,205][h%8]}
+function tile(title,slug){return `<div class="art" style="background:linear-gradient(135deg,hsl(${hueFor(slug)},85%,52%),hsl(${(hueFor(slug)+25)%360},85%,38%))">${title}</div>`}
+const CONTACT="galsingermedia@gmail.com";
+function makePlayer(url){
+  return `<div class="pl"><audio preload="none" src="${url}"></audio>
+  <button class="pp" aria-label="Play"><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="ic-pause" viewBox="0 0 16 16"><path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z"/></svg></button>
+  <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <span class="tm">0:00</span>
+  <button class="mu" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="sl" d="M3 3l18 18"/></svg></button></div>`;
+}
+function links(s){
+  const v=s.video?`<a class="vid" href="${s.video}" target="_blank" rel="noopener">&#9654; Watch video</a>`:'';
+  const c=`<a href="https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT}&su=${encodeURIComponent('Galsinger Music: '+s.title)}" target="_blank" rel="noopener" title="Email ${CONTACT}">Get in touch</a>`;
+  return `<div class="links">${v}${c}</div>`;
+}
+/* To flag any other song as explicit, add  explicit:true,  to its line in SHELVES above. */
+function advisoryText(){return `<div class="advtxt"><b>Explicit lyrics:</b> contains strong language.</div>`;}
+function advisoryBox(){return `<div class="pa" aria-hidden="true"><span>PARENTAL<br>ADVISORY</span><em>EXPLICIT CONTENT</em></div>`;}
+function card(s){
+  const art = s.cover
+    ? `<img class="art" src="covers/${encodeURI(s.cover)}" alt="${s.title} cover" onerror="this.outerHTML=tile(this.alt.replace(' cover',''),'${s.slug}')">`
+    : `<div class="art" style="background:linear-gradient(135deg,hsl(${hueFor(s.slug)},85%,52%),hsl(${(hueFor(s.slug)+25)%360},85%,38%))">${s.title}</div>`;
+  const tags=(s.tags||[]).map(t=>`<span class="tag">${t}</span>`).join("");
+  const player=AUDIO_READY.has(s.slug)
+    ? makePlayer("audio/"+encodeURI(s.file||s.slug+'.mp3'))
+    : `<div class="soon">Coming soon...</div>`;
+  return `<article class="song" data-file="${s.file||s.slug+'.mp3'}">${art}<h2>${s.title}${s.sub?`<small>${s.sub}</small>`:''}</h2>${s.explicit?`<div class="hd"><div class="by">Written by ${s.by||"Aisha"} &middot; Galsinger Music</div>${tags}${advisoryText()}${advisoryBox()}</div>`:`<div class="by">Written by ${s.by||"Aisha"} &middot; Galsinger Music</div>${tags}`}${s.info?`<p>${s.info}</p>`:''}${player}${links(s)}</article>`;
+}
+document.getElementById("nav").innerHTML=SHELVES.map(x=>`<a href="#${x.id}">${x.title}</a>`).join("");
+document.getElementById("shelves").innerHTML=SHELVES.map(x=>
+  `<section id="${x.id}"><div class="shelf-head"><h3>${x.title}</h3><p class="shelfnote">${x.note}</p></div>
+   <div class="grid">${x.items.map(card).join("")}</div></section>`).join("");
+
+/* Auto-detect: any "Coming soon" card turns into a player as soon as audio/<slug>.mp3 exists on the site. */
+document.querySelectorAll(".song .soon").forEach(function(el){
+  var url="audio/"+encodeURI(el.closest(".song").dataset.file);
+  fetch(url,{method:"HEAD"}).then(function(r){
+    if(r.ok){var d=document.createElement("div");d.innerHTML=makePlayer(url);el.replaceWith(d.firstElementChild);}
+  }).catch(function(){});
+});
+
+/* Custom player: play/pause, seek, time, mute button (no volume slider, no download menu). */
+function fmt(t){t=Math.floor(t||0);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".pl button");if(!b)return;
+  var pl=b.closest(".pl"),a=pl.querySelector("audio");
+  if(b.classList.contains("pp")){
+    if(a.paused){document.querySelectorAll(".pl audio").forEach(function(o){if(o!==a)o.pause();});a.play();}else a.pause();
+  }else if(b.classList.contains("mu")){a.muted=!a.muted;pl.classList.toggle("muted",a.muted);}
+});
+document.addEventListener("input",function(e){
+  if(!e.target.classList.contains("seek"))return;
+  var a=e.target.closest(".pl").querySelector("audio");
+  if(a.duration)a.currentTime=a.duration*e.target.value/1000;
+});
+document.addEventListener("contextmenu",function(e){if(e.target.closest(".pl"))e.preventDefault();});
+["play","pause","ended","timeupdate","loadedmetadata"].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+    var a=e.target;if(!a.matches||!a.matches(".pl audio"))return;
+    var pl=a.closest(".pl");
+    pl.classList.toggle("playing",!a.paused&&!a.ended);
+    if(a.duration)pl.querySelector(".seek").value=a.currentTime/a.duration*1000;
+    pl.querySelector(".tm").textContent=fmt(a.currentTime);
+  },true);
+});
+</script>
+</body>
+</html>
