@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merch · Galsinger Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1524;--ink:#EFE8D8;--mute:#8B96AB;--accent:#C8A24B;--accent2:#C8A24B;--card:#141F35;--line:rgba(200,162,75,.28);--btnink:#0D1524;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Newsreader',Georgia,serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.mock{background:var(--accent);color:var(--btnink);text-align:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line)}
+.brand{font-family:'Anton',sans-serif;font-weight:700;letter-spacing:.14em;font-size:18px}
+nav a{margin-left:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+nav a.on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:3px}
+.hero{text-align:center;padding:64px 5vw 40px;max-width:860px;margin:auto}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+h1{font-family:'Anton',sans-serif;font-size:clamp(36px,7vw,64px);line-height:1.08;margin:14px 0 16px}
+.hero p{color:var(--mute);font-size:17px}
+section{max-width:1180px;margin:auto;padding:24px 5vw 8px}
+h2{font-family:'Anton',sans-serif;font-size:26px;margin:20px 0 18px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{position:relative;padding:18px 18px 8px;aspect-ratio:1/1;display:flex;align-items:center}
+.art svg{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.tag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--accent);border:1px solid var(--accent);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:99px}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+h3{font-family:'Anton',sans-serif;font-size:19px}
+.desc{color:var(--mute);font-size:14px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:700;color:var(--accent)}
+.btn{background:var(--accent);color:var(--btnink);border:0;border-radius:99px;padding:9px 18px;font-weight:700;font-size:13px;font-family:inherit}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sizes{font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.notify{max-width:640px;margin:56px auto 24px;text-align:center;padding:0 5vw}
+.notify h2{display:block;text-align:center} .notify h2::after{display:none}
+.notify p{color:var(--mute);margin-bottom:16px}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input{flex:1 1 240px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:12px 18px;font-family:inherit;font-size:15px}
+.strip{text-align:center;color:var(--accent);font-size:14px;padding:6px 5vw 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 5vw;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.06em}
+#thanks{color:var(--accent);margin-top:12px;min-height:22px;font-size:14px}
+h1,h2,h3,.hero p,.strip,.card .desc{text-wrap:balance}
+.nw{white-space:nowrap}
+header{position:sticky;top:0;z-index:20;justify-content:center;padding:14px;background:rgba(13,21,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:none}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px}nav a{margin-left:0;font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;color:var(--mute)}
+nav a:hover{color:var(--accent)}nav a.on{color:var(--accent);border-bottom:2px solid var(--accent)}
+h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.kicker{font-family:'Archivo',sans-serif;letter-spacing:.32em;color:var(--accent)}
+.hero h1::after,h2.c::after{display:none}
+.card{background:var(--card);border:1px solid var(--line)}
+.card h3,h2{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.card .btn,.notify .btn{font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:#0D1524;border-radius:2px}
+.notify .btn{display:inline-block;padding:14px 28px}
+.tag{background:var(--live,#C0483E);color:#EFE8D8;border:0}
+.strip,.hero p,.hero h1,.notify p,footer{text-wrap:balance}
+footer{border-top:1px solid var(--line)}
+</style></head><body>
+
+<header><a class="brand" href="/">Galsinger <span>Media</span></a><nav><a href="/listen/">Music</a><a href="/#showing">Now Showing</a><a href="/#development">In Development</a><a href="/#about">About</a><a href="/merch.html" class=on>Merch</a><a href="/#contact">Contact</a></nav></header>
+<div class="hero"><div class="kicker">Merch · Coming Soon</div><h1>Songs on shirts.</h1><p>Original songs by Aisha, printed on the <span class='nw'>t-shirts</span> and caps that go with them. Nothing is on sale yet. Here is a first look at what is coming.</p></div>
+<section><h2>From the Listening Station</h2><div class="grid"><article class="card">
+  <div class="art" style="background:#e9e1d1"><svg viewBox="0 0 300 290" role="img" aria-label="Try Me T-Shirt mockup"><path d="M95 30 L58 46 L18 92 L50 118 L76 98 L76 262 L224 262 L224 98 L250 118 L282 92 L242 46 L205 30 Q150 72 95 30 Z" fill="#f4efe6"/><path d="M95 30 Q150 72 205 30" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="5"/><circle cx="150" cy="125" r="34" fill="#d62b2b" stroke="#8d1515" stroke-width="3"/><circle cx="141" cy="114" r="8" fill="rgba(255,255,255,.35)"/><text x="150" y="131" text-anchor="middle" font-size="17" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="50" lengthAdjust="spacingAndGlyphs" >TRY ME</text><text x="150" y="190" text-anchor="middle" font-size="11" fill="#222" font-family="Archivo, Arial, sans-serif" font-weight="600" letter-spacing="0" textLength="110" lengthAdjust="spacingAndGlyphs" >press the button</text></svg><span class="tag">Coming soon</span></div>
+  <div class="info"><h3>Try Me T-Shirt</h3><p class="desc">White t-shirt with the big red button. From the song “Try Me.”</p>
+  <div class="row"><span class="price">$ TBD</span><button class="btn" disabled>Coming soon</button></div>
+  <p class="sizes">S · M · L · XL · 2XL · 3XL</p></div>
+</article><article class="card">
+  <div class="art" style="background:#e9e1d1"><svg viewBox="0 0 300 290" role="img" aria-label="The London T-Shirt mockup"><path d="M95 30 L58 46 L18 92 L50 118 L76 98 L76 262 L224 262 L224 98 L250 118 L282 92 L242 46 L205 30 Q150 72 95 30 Z" fill="#f4efe6"/><path d="M95 30 Q150 72 205 30" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="5"/><text x="150" y="140" text-anchor="middle" font-size="38" fill="#c4262e" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="120" lengthAdjust="spacingAndGlyphs" >LONDON</text></svg><span class="tag">Coming soon</span></div>
+  <div class="info"><h3>The London T-Shirt</h3><p class="desc">Bold red LONDON across the chest. The shirt that started the song.</p>
+  <div class="row"><span class="price">$ TBD</span><button class="btn" disabled>Coming soon</button></div>
+  <p class="sizes">S · M · L · XL · 2XL · 3XL</p></div>
+</article><article class="card">
+  <div class="art" style="background:#d8d2c6"><svg viewBox="0 0 300 290" role="img" aria-label="Misc. Needs T-Shirt mockup"><path d="M95 30 L58 46 L18 92 L50 118 L76 98 L76 262 L224 262 L224 98 L250 118 L282 92 L242 46 L205 30 Q150 72 95 30 Z" fill="#2b2b30"/><path d="M95 30 Q150 72 205 30" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="5"/><text x="150" y="124" text-anchor="middle" font-size="38" fill="#f1e7d3" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="100" lengthAdjust="spacingAndGlyphs" >MISC.</text><text x="150" y="164" text-anchor="middle" font-size="38" fill="#f1e7d3" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="104" lengthAdjust="spacingAndGlyphs" >NEEDS</text><text x="150" y="188" text-anchor="middle" font-size="11" fill="#f1e7d3" font-family="Archivo, Arial, sans-serif" font-weight="500" letter-spacing="0" textLength="112" lengthAdjust="spacingAndGlyphs" font-style="italic">leads to misc. deeds</text></svg><span class="tag">Coming soon</span></div>
+  <div class="info"><h3>Misc. Needs T-Shirt</h3><p class="desc">“Misc. Needs … leads to misc. deeds.” For the song of the same name.</p>
+  <div class="row"><span class="price">$ TBD</span><button class="btn" disabled>Coming soon</button></div>
+  <p class="sizes">S · M · L · XL · 2XL · 3XL</p></div>
+</article><article class="card">
+  <div class="art" style="background:#e4d3ad"><svg viewBox="0 0 300 290" role="img" aria-label="Judy T-Shirt mockup"><path d="M95 30 L58 46 L18 92 L50 118 L76 98 L76 262 L224 262 L224 98 L250 118 L282 92 L242 46 L205 30 Q150 72 95 30 Z" fill="#f1e3c6"/><path d="M95 30 Q150 72 205 30" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="5"/><rect x="92" y="102" width="116" height="4" fill="#e8832a"/><rect x="92" y="109" width="116" height="4" fill="#c9502b"/><rect x="92" y="116" width="116" height="4" fill="#7a2b1c"/><text x="150" y="160" text-anchor="middle" font-size="46" fill="#7a2b1c" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="112" lengthAdjust="spacingAndGlyphs" font-style="italic">JUDY</text><rect x="92" y="176" width="116" height="4" fill="#7a2b1c"/><rect x="92" y="183" width="116" height="4" fill="#c9502b"/><rect x="92" y="190" width="116" height="4" fill="#e8832a"/></svg><span class="tag">Coming soon</span></div>
+  <div class="info"><h3>Judy T-Shirt</h3><p class="desc">70s stripes, big attitude. Just for fun.</p>
+  <div class="row"><span class="price">$ TBD</span><button class="btn" disabled>Coming soon</button></div>
+  <p class="sizes">S · M · L · XL · 2XL · 3XL</p></div>
+</article><article class="card">
+  <div class="art" style="background:#e3cfc6"><svg viewBox="0 0 300 290" role="img" aria-label="The Beat T-Shirt mockup"><path d="M95 30 L58 46 L18 92 L50 118 L76 98 L76 262 L224 262 L224 98 L250 118 L282 92 L242 46 L205 30 Q150 72 95 30 Z" fill="#6d1d2b"/><path d="M95 30 Q150 72 205 30" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="5"/><text x="150" y="118" text-anchor="middle" font-size="20" fill="#f3d9a0" font-family="Archivo, Arial, sans-serif" font-weight="700" letter-spacing="0" textLength="46" lengthAdjust="spacingAndGlyphs" >THE</text><text x="150" y="168" text-anchor="middle" font-size="50" fill="#f3d9a0" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="118" lengthAdjust="spacingAndGlyphs" >BEAT</text><rect x="100" y="180" width="100" height="3" fill="#f3d9a0"/></svg><span class="tag">Coming soon</span></div>
+  <div class="info"><h3>The Beat T-Shirt</h3><p class="desc">Burgundy t-shirt, retro lettering. “I got a beat like none other.”</p>
+  <div class="row"><span class="price">$ TBD</span><button class="btn" disabled>Coming soon</button></div>
+  <p class="sizes">S · M · L · XL · 2XL · 3XL</p></div>
+</article><article class="card">
+  <div class="art" style="background:#d6dae4"><svg viewBox="0 0 300 290" role="img" aria-label="Newark Cap mockup"><path d="M38 172 L262 172 Q306 176 288 198 Q150 232 28 194 Q16 176 38 172 Z" fill="#14213d" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="M42 172 Q40 78 150 74 Q260 78 258 172 Z" fill="#14213d"/><path d="M150 74 L150 172" stroke="rgba(0,0,0,.2)" stroke-width="2"/><circle cx="150" cy="75" r="6" fill="#14213d"/><text x="150" y="132" text-anchor="middle" font-size="24" fill="#e8b04a" font-family="Archivo, Arial, sans-serif" font-weight="900" letter-spacing="0" textLength="104" lengthAdjust="spacingAndGlyphs" >NEWARK</text><rect x="88" y="142" width="124" height="2" fill="#e8b04a"/><text x="150" y="160" text-anchor="middle" font-size="12" fill="#e8b04a" font-family="Archivo, Arial, sans-serif" font-weight="700" letter-spacing="6" >NJ</text></svg><span class="tag">Coming soon</span></div>
+  <div class="info"><h3>Newark Cap</h3><p class="desc">Embroidered NEWARK cap. Brick City on your head.</p>
+  <div class="row"><span class="price">$ TBD</span><button class="btn" disabled>Coming soon</button></div>
+  <p class="sizes">Adjustable · one size</p></div>
+</article></div></section>
+<div class="notify"><h2>Be first in line</h2><p>Leave your email and you will hear when the first run drops.</p>
+<a class="btn" href="mailto:galsingermedia@gmail.com?subject=Add%20me%20to%20the%20merch%20list&body=Please%20add%20me%20to%20the%20Galsinger%20Media%20merch%20list.">Email to join the list</a></div>
+<p class="strip">Designs shown are previews. Final products may vary.</p>
+<footer>© 2026 Galsinger Media LLC · Newark, New Jersey · Songs published by Galsinger Music (ASCAP)</footer>
+<script>
+/* LAUNCH SWITCH: when products are ready, set price, buyUrl and enable the button for each item. */
+var f=document.getElementById('f');if(f){f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('thanks').textContent='Mockup only: the email list is not connected yet.';});}
+</script></body></html>
